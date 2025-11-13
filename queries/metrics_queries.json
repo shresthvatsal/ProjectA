@@ -1,0 +1,227 @@
+{
+    "monthly_revenue": {
+        "name": "Monthly Revenue Trend",
+        "query": "SELECT strftime('%Y-%m', InvoiceDate) AS month, SUM(Total) AS revenue FROM Invoice GROUP BY month ORDER BY month;",
+        "enabled": true
+    },
+    "sales_by_country": {
+        "name": "Sales by Country",
+        "query": "SELECT BillingCountry AS country, SUM(Total) AS total_sales FROM Invoice GROUP BY BillingCountry ORDER BY total_sales DESC;",
+        "enabled": true
+    },
+    "genre_popularity": {
+        "name": "Genre Popularity",
+        "query": "SELECT g.Name AS genre, COUNT(t.TrackId) AS track_count FROM Genre g JOIN Track t ON g.GenreId = t.GenreId GROUP BY g.Name ORDER BY track_count DESC;",
+        "enabled": true
+    },
+    "tracks_per_media_type": {
+        "name": "Tracks per Media Type",
+        "query": "SELECT m.Name AS media_type, COUNT(t.TrackId) AS track_count FROM MediaType m JOIN Track t ON m.MediaTypeId = t.MediaTypeId GROUP BY m.Name;",
+        "enabled": false
+    },
+    "invoices_per_country": {
+        "name": "Invoices per Country",
+        "query": "SELECT BillingCountry AS country, COUNT(InvoiceId) AS invoice_count FROM Invoice GROUP BY BillingCountry;",
+        "enabled": false
+    },
+    "employee_sales_performance": {
+        "name": "Employee Sales Performance",
+        "query": "SELECT e.LastName || ' ' || e.FirstName AS employee, SUM(i.Total) AS total_sales FROM Employee e JOIN Customer c ON e.EmployeeId = c.SupportRepId JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY employee ORDER BY total_sales DESC;",
+        "enabled": true
+    },
+    "top_10_tracks_by_quantity": {
+        "name": "Top 10 Tracks by InvoiceLine Quantity",
+        "query": "SELECT t.Name AS track, SUM(il.Quantity) AS total_quantity FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId GROUP BY t.Name ORDER BY total_quantity DESC LIMIT 10;",
+        "enabled": false
+    },
+    "playlist_distribution": {
+        "name": "Playlist Distribution",
+        "query": "SELECT p.Name AS playlist, COUNT(pt.TrackId) AS track_count FROM Playlist p JOIN PlaylistTrack pt ON p.PlaylistId = pt.PlaylistId GROUP BY p.Name;",
+        "enabled": false
+    },
+    "average_track_length_per_genre": {
+        "name": "Average Track Length per Genre",
+        "query": "SELECT g.Name AS genre, AVG(t.Milliseconds)/60000.0 AS avg_length_minutes FROM Genre g JOIN Track t ON g.GenreId = t.GenreId GROUP BY g.Name;",
+        "enabled": false
+    },
+    "revenue_by_year": {
+        "name": "Revenue by Year",
+        "query": "SELECT strftime('%Y', InvoiceDate) AS year, SUM(Total) AS revenue FROM Invoice GROUP BY year ORDER BY year;",
+        "enabled": true
+    },
+    "customer_lifetime_value": {
+        "name": "Top 10 Customers by Lifetime Value",
+        "query": "SELECT c.FirstName || ' ' || c.LastName AS customer, SUM(i.Total) AS lifetime_value FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId GROUP BY customer ORDER BY lifetime_value DESC LIMIT 10;",
+        "enabled": false
+    },
+    "daily_source_01": {
+        "name": "Daily Source 01",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_01') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_01' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_02": {
+        "name": "Daily Source 02",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_02') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_02' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_03": {
+        "name": "Daily Source 03",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_03') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_03' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_04": {
+        "name": "Daily Source 04",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_04') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_04' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_05": {
+        "name": "Daily Source 05",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_05') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_05' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_06": {
+        "name": "Daily Source 06",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_06') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_06' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_07": {
+        "name": "Daily Source 07",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_07') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_07' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_08": {
+        "name": "Daily Source 08",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_08') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_08' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_09": {
+        "name": "Daily Source 09",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_09') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_09' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_10": {
+        "name": "Daily Source 10",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_10') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_10' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_11": {
+        "name": "Daily Source 11",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_11') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_11' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_12": {
+        "name": "Daily Source 12",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_12') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_12' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_13": {
+        "name": "Daily Source 13",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_13') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_13' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_14": {
+        "name": "Daily Source 14",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_14') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_14' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_15": {
+        "name": "Daily Source 15",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_15') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_15' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_16": {
+        "name": "Daily Source 16",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_16') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_16' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_17": {
+        "name": "Daily Source 17",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_17') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_17' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_18": {
+        "name": "Daily Source 18",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_18') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_18' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_19": {
+        "name": "Daily Source 19",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_19') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_19' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_20": {
+        "name": "Daily Source 20",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_20') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_20' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_21": {
+        "name": "Daily Source 21",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_21') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_21' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_22": {
+        "name": "Daily Source 22",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_22') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_22' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_23": {
+        "name": "Daily Source 23",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_23') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_23' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_24": {
+        "name": "Daily Source 24",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_24') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_24' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_25": {
+        "name": "Daily Source 25",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_25') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_25' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_26": {
+        "name": "Daily Source 26",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_26') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_26' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_27": {
+        "name": "Daily Source 27",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_27') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_27' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_28": {
+        "name": "Daily Source 28",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_28') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_28' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_29": {
+        "name": "Daily Source 29",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_29') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_29' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_30": {
+        "name": "Daily Source 30",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_30') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_30' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_31": {
+        "name": "Daily Source 31",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_31') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_31' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_32": {
+        "name": "Daily Source 32",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_32') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_32' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_33": {
+        "name": "Daily Source 33",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_33') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_33' ORDER BY date;",
+        "enabled": true
+    },
+    "daily_source_34": {
+        "name": "Daily Source 34",
+        "query": "SELECT date AS date, daily_count, (SELECT AVG(daily_count) FROM daily_loads dl2 WHERE dl2.source_name = 'daily_source_34') AS avg_load FROM daily_loads dl1 WHERE source_name = 'daily_source_34' ORDER BY date;",
+        "enabled": true
+    }
+}
